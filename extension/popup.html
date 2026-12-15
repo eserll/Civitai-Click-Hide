@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Civitai 点击屏蔽作者</title>
+  <link href="popup.css" rel="stylesheet">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main>
+    <button id="switch" type="button" role="switch" aria-checked="false" aria-labelledby="title" aria-describedby="hint" disabled>
+      <img src="icons/48.png" alt="" width="32" height="32">
+      <span class="copy">
+        <strong id="title">点击屏蔽作者</strong>
+        <span id="hint">仅当前标签页，按 Esc 退出</span>
+      </span>
+      <span class="track" aria-hidden="true"></span>
+    </button>
+    <a id="manage" target="_blank" rel="noopener noreferrer" hidden>
+      <span>管理 Civitai 屏蔽名单</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12 12 4M4.5 4H12v7.5"/>
+      </svg>
+    </a>
+  </main>
+</body>
+</html>
