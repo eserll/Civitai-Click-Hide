@@ -1,32 +1,38 @@
 # Civitai Click Hide
 
-Click a post, image, video, or model card to hide its author on Civitai. The extension opens the card menu and selects **Hide content from this user**. Civitai saves the change to your account across devices.
+**简体中文** | [English](./README-en.md)
 
-![Extension popup showing the enabled switch and the link to Hidden Users](preview.png)
+我每次打开c站都会被鬼佬生成的劣质操蛋诡异猎奇质量不如sd1.5时代出图的冲击波黑福蓝调图片跳脸,问了问gpt好像没有类似的插件于是就vibe了个这.一轮出的没别的功能.下面的文档也是狗屁通写的,不过装个浏览器插件应该没什么好读文档的吧
 
-**Each click takes effect immediately.** Hiding a creator you follow can remove that follow. If you unhide them later, you may need to follow them again.
+打开插件开关后,左键单击帖子图片视频或模型的封面就能直接将这个作者的所有内容隐藏.这个屏蔽名单是存在你的civitiai设置里面的所以换设备仍然生效
 
-## Install in Chrome
+![这是什么](R.png)
 
-1. Open **Releases** on this repository and download `Civitai-Click-Hide.zip`. Extract it to a folder you plan to keep.
-2. Open `chrome://extensions` and enable **Developer mode**.
-3. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
-4. Refresh any Civitai tabs that were already open.
+神奇的插件将思慕内容制作者的琴码和滚木融为一体,这不神奇吗点击链接获取一个获取一个获取一个
 
-If you downloaded GitHub's source archive, select the `extension` folder inside it at step 3. No build step is required.
+## 在 Chrome 中安装
 
-## Hide a creator
+1. 打开仓库的 **Releases** 页面，下载 `Civitai-Click-Hide.zip`，解压到准备长期保留的文件夹。
+2. 在地址栏打开 `chrome://extensions`，开启右上角的 **开发者模式**。
+3. 点击 **加载已解压的扩展程序**，选择包含 `manifest.json` 的文件夹。
+4. 刷新之前已打开的 Civitai 页面。
 
-1. Sign in on `civitai.red` or `civitai.com`. Open the extension and turn on **点击屏蔽作者**.
-2. Left-click the cover of a card. Check Civitai's notification to confirm the change.
-3. Press **Esc** or click the bar at the bottom of the page to exit. The switch applies to the current tab and resets on reload.
+## 屏蔽和恢复作者
 
-To undo a hide, open **管理 Civitai 屏蔽名单** in the popup and remove the creator from **Hidden Users**. Turning off the switch leaves previous hides in place.
+1. 登录 `civitai.red` 或 `civitai.com`，打开插件，开启 **点击屏蔽作者**。
+2. 左键点击卡片封面，通过 Civitai 的提示确认操作结果。
+3. 按 **Esc** 或点击页面底部的提示条退出。开关只在当前标签页生效，刷新页面后自动关闭。
 
-The popup is in Simplified Chinese. The extension looks for the English menu action and its user-off icon. It skips cards when it cannot identify a single matching action. Changes to Civitai's menu or a translated page may affect detection.
+要恢复某位作者的内容，打开插件中的 **管理 Civitai 屏蔽名单**，从 **Hidden Users** 中移除该作者。关闭插件开关会保留已屏蔽的作者。
+这玩意在你看了几十个页面之后还是有点容易误触的,不过我懒得做undo.也有可能是因为我抱着一些由于什么汇编语言都看不懂所以不管加什么功能都会变成屎山那么就让它维持轻量这样就好了吧的啥比想法.总之等下个版本
 
-## Data and optional download
 
-The extension runs on the two Civitai sites above. It uses the site's own menu, keeps no local creator list, and sends no analytics. Civitai handles the account update.
+## 数据与可选下载
 
-The separate `hidden-user-ids.json` release attachment contains one person's viewing preferences as a sorted JSON array of numeric creator IDs. IDs can identify public profiles. Inclusion reflects personal taste and carries no judgment about a creator's conduct. Version 1.0.0 has no list importer and never loads this file. The ZIP works on its own.
+插件只在上述两个站点运行，使用 Civitai 自带的菜单，由网站处理账号设置。插件不在本地保存作者名单，也不发送使用统计。(龙言龙语?!)
+
+发布页有个 `hidden-user-ids.json` ,是我自己随便在模型搜索页屏蔽了一些作者之后导出的作者id(枪币名单x).好像有共922个,现在还在增加.大部分是画脑残图片的欧美调毛,有些画巨乳超乳的我也给搞进去了,还有些纯粹是预览图长得丑.可能会误杀但是要是你嫌一个个屏蔽麻烦可以先用着这个.我建议你在用之前先把你自己原来的那部分黑名单给导出一下再导入我这个,以防你需要清空黑名单,因为我这个导进去之后搜"style"一千个结果能杀七百多个.我搞不清楚是因为那些屏蔽的拉了太多史还是我真的误杀太多了.我觉得是前者.
+
+开始的时候我觉得一个一个挑很浪费时间,但是看到过滤了七八百张帖等于我少花了这么多时间来读史,感觉也不是完全不值.
+
+顺便吐槽一下这个逆天c站,它的搜索是固定1000个结果,然后减去你的屏蔽,再把结果给你.等于你屏蔽完之后因为这个上限1000只能看到200个左右的结果.脑残吗这不.怪不得有些人宁愿模型发RH这个弱智站甚至网盘也不愿意发c站,因为tm真难用,还有一堆拿着k2这个级别的模型都生不明白图的奇行种不知疲倦地往image板块拉史.搜索问题gpt说解决办法是再写个脚本或者集成个功能进这个插件来橄榄civiti的Meilisearch搜索引擎让它调整搜索请求,但是我的枪b名单比过滤表达式长度上限长...后续再看看怎么做吧
